@@ -1,0 +1,175 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101b18;
+  color: #f7f3e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(212, 175, 55, 0.18), transparent 35rem),
+    linear-gradient(160deg, #101b18, #251417 70%);
+}
+
+.container {
+  width: min(720px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 1.5rem 0 2rem;
+}
+
+.hero h1 {
+  margin: 0.25rem 0;
+  color: #f4d35e;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+}
+
+.hero p {
+  margin: 0;
+  color: #d8cdb8;
+}
+
+.star {
+  color: #f4d35e;
+  font-size: 2.5rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(244, 211, 94, 0.25);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin: 1rem 0;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.2);
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+  color: #f4d35e;
+}
+
+.form-grid,
+.form-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form-row {
+  grid-template-columns: 1fr auto;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: #d8cdb8;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.7rem 0.8rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: #f4d35e;
+  color: #251417;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.participants {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.participants li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.65rem;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.participants button {
+  padding: 0.45rem 0.7rem;
+}
+
+.message {
+  padding: 0.8rem 1rem;
+  border-radius: 0.65rem;
+  background: #f4d35e;
+  color: #251417;
+  font-weight: 700;
+}
+
+.message.error {
+  background: #ef8354;
+}
+
+.result {
+  border-color: #f4d35e;
+  text-align: center;
+}
+
+.result p {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.admin-actions {
+  padding: 0.8rem;
+  border-radius: 0.65rem;
+  background: rgba(244, 211, 94, 0.1);
+}
+
+footer {
+  text-align: center;
+  color: #a99f8c;
+  padding: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 520px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .participants li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

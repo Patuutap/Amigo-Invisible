@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function drawData(drawId) {
+      return get(/databases/$(database)/documents/draws/$(drawId)).data;
+    }
+
+    function isAdmin(drawId) {
+      return request.auth != null && request.auth.uid == drawData(drawId).adminUid;
+    }
+
+    function participantData(drawId, participantId) {
+      return get(/databases/$(database)/documents/draws/$(drawId)/participants/$(participantId)).data;
+    }
+
+    match /draws/{drawId} {
+      allow get: if request.auth != null;
+      allow list: if false;
+      allow create: if request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.resource.data.adminUid == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.budget is number
+        && request.resource.data.budget >= 0;
+      allow update: if isAdmin(drawId)
+        && resource.data.status == 'open'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'date', 'budget', 'currency', 'status']);
+      allow delete: if isAdmin(drawId) && resource.data.status == 'open';
+
+      match /participants/{participantId} {
+        allow read: if request.auth != null;
+        allow create: if isAdmin(drawId)
+          && drawData(drawId).status == 'open'
+          && request.resource.data.claimedBy == null
+          && request.resource.data.name is string
+          && request.resource.data.normalizedName is string;
+        allow update: if drawData(drawId).status == 'open' && (
+          isAdmin(drawId) || (
+            request.auth != null
+            && resource.data.claimedBy == null
+            && request.resource.data.claimedBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimedBy'])
+          )
+        );
+        allow delete: if isAdmin(drawId) && drawData(drawId).status == 'open';
+      }
+
+      match /assignments/{participantId} {
+        allow get: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+        allow list: if false;
+        allow create: if isAdmin(drawId)
+          && request.resource.data.ownerUid is string
+          && request.resource.data.targetParticipantId is string
+          && request.resource.data.targetName is string
+          && participantData(drawId, participantId).claimedBy == request.resource.data.ownerUid
+          && request.resource.data.targetParticipantId != participantId
+          && participantData(drawId, request.resource.data.targetParticipantId).claimedBy != null;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
