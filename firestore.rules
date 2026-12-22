@@ -5,6 +5,10 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/draws/$(drawId)).data;
     }
 
+    function drawExists(drawId) {
+      return exists(/databases/$(database)/documents/draws/$(drawId));
+    }
+
     function isAdmin(drawId) {
       return request.auth != null && request.auth.uid == drawData(drawId).adminUid;
     }
@@ -15,7 +19,7 @@ service cloud.firestore {
 
     match /draws/{drawId} {
       allow get: if request.auth != null;
-      allow list: if false;
+      allow list: if request.auth != null && request.auth.uid == resource.data.adminUid;
       allow create: if request.auth != null
         && request.auth.token.firebase.sign_in_provider == 'password'
         && request.resource.data.adminUid == request.auth.uid
@@ -28,7 +32,7 @@ service cloud.firestore {
       allow delete: if isAdmin(drawId) && resource.data.status == 'open';
 
       match /participants/{participantId} {
-        allow read: if request.auth != null;
+        allow read: if request.auth != null && drawExists(drawId);
         allow create: if isAdmin(drawId)
           && drawData(drawId).status == 'open'
           && request.resource.data.claimedBy == null
@@ -46,7 +50,7 @@ service cloud.firestore {
       }
 
       match /assignments/{participantId} {
-        allow get: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+        allow get: if request.auth != null && drawExists(drawId) && resource.data.ownerUid == request.auth.uid;
         allow list: if false;
         allow create: if isAdmin(drawId)
           && request.resource.data.ownerUid is string
@@ -59,7 +63,7 @@ service cloud.firestore {
       }
 
       match /wishlists/{participantId} {
-        allow get: if request.auth != null && (
+        allow get: if request.auth != null && drawExists(drawId) && (
           request.auth.uid == resource.data.ownerUid || (
             drawData(drawId).status == 'drawn' && request.auth.uid == resource.data.giverUid
           )
@@ -77,6 +81,7 @@ service cloud.firestore {
         );
         allow update: if (
           request.auth != null
+          && drawExists(drawId)
           && request.auth.uid == resource.data.ownerUid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['items'])
         ) || (
@@ -85,6 +90,7 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ownerUid', 'giverUid'])
         );
         allow delete: if request.auth != null
+          && drawExists(drawId)
           && request.auth.uid == resource.data.ownerUid
           && drawData(drawId).status == 'open';
       }

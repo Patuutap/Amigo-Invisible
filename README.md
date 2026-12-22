@@ -5,6 +5,7 @@ Aplicación web para organizar un Amigo Invisible o regalo de Reyes. El administ
 ## Funcionalidad
 
 - Creación de sorteos con código y enlace de invitación.
+- La app recuerda el último sorteo y muestra «Mis sorteos» al administrador para reabrirlos, crear otros nuevos y borrar los sorteos abiertos.
 - Botones para copiar el enlace y el código del sorteo.
 - Lista de participantes con elección de nombre.
 - Panel del administrador para editar nombre, fecha y presupuesto, y añadir o quitar participantes antes del sorteo.
@@ -45,3 +46,4 @@ En el repositorio, ve a **Settings → Pages**, selecciona **Deploy from a branc
 - El administrador genera el sorteo en el navegador; por tanto, técnicamente puede conocer las parejas generadas. La interfaz no las muestra y no permite consultarlas, pero esto no es una garantía contra un administrador con acceso técnico a Firebase.
 - La identidad del participante se guarda en el navegador. Si se borran los datos del sitio, puede perderse el acceso a la asignación.
 - El proyecto usa el plan Spark gratuito; no requiere Cloud Functions ni pago por uso.
+- Solo se pueden borrar los sorteos que todavía están abiertos; los sorteos realizados se conservan.
