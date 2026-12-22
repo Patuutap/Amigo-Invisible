@@ -57,6 +57,37 @@ service cloud.firestore {
           && participantData(drawId, request.resource.data.targetParticipantId).claimedBy != null;
         allow update, delete: if false;
       }
+
+      match /wishlists/{participantId} {
+        allow get: if request.auth != null && (
+          request.auth.uid == resource.data.ownerUid || (
+            drawData(drawId).status == 'drawn' && request.auth.uid == resource.data.giverUid
+          )
+        );
+        allow list: if false;
+        allow create: if (
+          isAdmin(drawId)
+          && participantData(drawId, participantId).claimedBy == request.resource.data.ownerUid
+        ) || (
+          drawData(drawId).status == 'open'
+          && request.auth != null
+          && request.auth.uid == request.resource.data.ownerUid
+          && request.resource.data.giverUid == null
+          && participantData(drawId, participantId).claimedBy == request.auth.uid
+        );
+        allow update: if (
+          request.auth != null
+          && request.auth.uid == resource.data.ownerUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['items'])
+        ) || (
+          isAdmin(drawId)
+          && drawData(drawId).status == 'open'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ownerUid', 'giverUid'])
+        );
+        allow delete: if request.auth != null
+          && request.auth.uid == resource.data.ownerUid
+          && drawData(drawId).status == 'open';
+      }
     }
   }
 }

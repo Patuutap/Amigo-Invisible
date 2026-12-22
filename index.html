@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="snow" aria-hidden="true">
+      <span>❄</span><span>❄</span><span>❄</span><span>❄</span>
+      <span>❄</span><span>❄</span><span>❄</span><span>❄</span>
+    </div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
     <main class="container">
       <header class="hero">
         <div class="star" aria-hidden="true">★</div>
@@ -48,8 +53,24 @@
       <section id="draw-panel" class="card" hidden>
         <h2 id="draw-title"></h2>
         <p id="draw-meta"></p>
+        <p id="countdown" class="countdown"></p>
         <p id="invite"></p>
+        <div class="button-row">
+          <button id="copy-invite" type="button">Copiar enlace</button>
+          <button id="copy-code" type="button">Copiar código</button>
+        </div>
         <div id="admin-actions" class="admin-actions" hidden>
+          <form id="edit-draw-form" class="form-grid">
+            <h3>Editar sorteo</h3>
+            <label>Nombre<input id="edit-draw-name" required /></label>
+            <label>Fecha<input id="edit-draw-date" type="date" required /></label>
+            <label>Presupuesto tope (€)<input id="edit-draw-budget" type="number" min="0" step="0.01" required /></label>
+            <button type="submit">Guardar cambios</button>
+          </form>
+          <form id="add-participant-form" class="form-row">
+            <input id="new-participant-name" placeholder="Nombre del participante" required />
+            <button type="submit">Añadir participante</button>
+          </form>
           <button id="generate-draw" type="button">Generar sorteo</button>
           <p>Se activará cuando todos los participantes hayan elegido su nombre.</p>
         </div>
@@ -60,6 +81,21 @@
       <section id="result" class="card result" hidden>
         <h2>Tu asignación</h2>
         <p id="result-text"></p>
+      </section>
+
+      <section id="wishlist-panel" class="card" hidden>
+        <h2>Mi lista de deseos</h2>
+        <p>Añade ideas de regalos. Solo las verás tú y, después del sorteo, la persona a la que le toque regalarte.</p>
+        <form id="add-wishlist-form" class="form-row">
+          <input id="wishlist-item" placeholder="Ej.: un libro de aventuras" maxlength="200" required />
+          <button type="submit">Añadir idea</button>
+        </form>
+        <ul id="wishlist-items" class="participants"></ul>
+      </section>
+
+      <section id="recipient-wishlist" class="card" hidden>
+        <h2 id="recipient-wishlist-title"></h2>
+        <ul id="recipient-wishlist-items" class="participants"></ul>
       </section>
 
       <footer>Hecho para disfrutar de los Reyes Magos 🎁</footer>
