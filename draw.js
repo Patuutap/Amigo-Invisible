@@ -28,6 +28,16 @@ export function shuffle(items, cryptoObject = globalThis.crypto) {
   return result;
 }
 
+export function daysUntil(dateString, now = new Date()) {
+  const target = new Date(`${dateString}T00:00:00`);
+  if (Number.isNaN(target.getTime())) {
+    return null;
+  }
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const targetDay = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+  return Math.round((targetDay - today) / 86400000);
+}
+
 export function generateAssignments(participants, cryptoObject = globalThis.crypto) {
   if (!Array.isArray(participants) || participants.length < 2) {
     throw new Error('Necesitas al menos dos participantes');

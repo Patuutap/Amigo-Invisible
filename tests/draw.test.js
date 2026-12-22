@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateAssignments, normalizeName, shuffle } from '../draw.js';
+import { generateAssignments, normalizeName, shuffle, daysUntil } from '../draw.js';
 
 const zeroCrypto = {
   getRandomValues(array) {
@@ -67,4 +67,12 @@ test('shuffle no modifica la lista original', () => {
 test('normalizeName ignora tildes, mayúsculas y espacios', () => {
   assert.equal(normalizeName('  JOSÉ '), 'jose');
   assert.equal(normalizeName('Ángel'), 'angel');
+});
+
+test('daysUntil calcula días futuros, hoy y fechas pasadas', () => {
+  const now = new Date(2026, 11, 21, 12);
+  assert.equal(daysUntil('2026-12-24', now), 3);
+  assert.equal(daysUntil('2026-12-21', now), 0);
+  assert.equal(daysUntil('2026-12-20', now), -1);
+  assert.equal(daysUntil('fecha-invalida', now), null);
 });

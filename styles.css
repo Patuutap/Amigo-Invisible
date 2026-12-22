@@ -163,6 +163,93 @@ footer {
   display: none !important;
 }
 
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snow span {
+  position: absolute;
+  top: -10%;
+  color: rgba(255, 255, 255, 0.35);
+  animation: snowfall linear infinite;
+}
+
+.snow span:nth-child(1) { left: 5%; animation-duration: 12s; font-size: 1rem; }
+.snow span:nth-child(2) { left: 18%; animation-duration: 16s; animation-delay: 2s; font-size: 1.4rem; }
+.snow span:nth-child(3) { left: 32%; animation-duration: 14s; animation-delay: 4s; }
+.snow span:nth-child(4) { left: 47%; animation-duration: 18s; animation-delay: 1s; font-size: 1.2rem; }
+.snow span:nth-child(5) { left: 61%; animation-duration: 13s; animation-delay: 3s; }
+.snow span:nth-child(6) { left: 74%; animation-duration: 17s; animation-delay: 5s; font-size: 1.5rem; }
+.snow span:nth-child(7) { left: 86%; animation-duration: 15s; animation-delay: 2.5s; }
+.snow span:nth-child(8) { left: 95%; animation-duration: 19s; animation-delay: 6s; font-size: 1.1rem; }
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+.countdown {
+  color: #f4d35e;
+  font-weight: 700;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 0.8rem 0;
+}
+
+.button-row button {
+  background: transparent;
+  color: #f4d35e;
+  border: 1px solid #f4d35e;
+}
+
+.danger {
+  background: #ef8354;
+  color: #251417;
+}
+
+#generate-draw:not(:disabled) {
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 1.5rem rgba(244, 211, 94, 0.35);
+  }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 14px;
+  animation: confetti-fall 2.8s ease-in forwards;
+}
+
+@keyframes confetti-fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
 @media (max-width: 520px) {
   .form-row {
     grid-template-columns: 1fr;
