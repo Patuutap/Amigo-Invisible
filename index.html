@@ -58,6 +58,7 @@
         <div class="button-row">
           <button id="copy-invite" type="button">Copiar enlace</button>
           <button id="copy-code" type="button">Copiar código</button>
+          <button id="change-draw" type="button">Cambiar de sorteo</button>
         </div>
         <div id="admin-actions" class="admin-actions" hidden>
           <form id="edit-draw-form" class="form-grid">
@@ -76,6 +77,12 @@
         </div>
         <h3>Participantes</h3>
         <ul id="participants" class="participants"></ul>
+      </section>
+
+      <section id="my-draws" class="card" hidden>
+        <h2>Mis sorteos</h2>
+        <button id="new-draw" type="button">Crear nuevo sorteo</button>
+        <ul id="my-draws-list" class="participants"></ul>
       </section>
 
       <section id="result" class="card result" hidden>
